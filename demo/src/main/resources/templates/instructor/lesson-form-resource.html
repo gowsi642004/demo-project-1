@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Resource</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+     <script>
+        UPLOADCARE_PUBLIC_KEY = "51ad10ea0607407c9cbf";
+    </script>
+    <script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50 to-blue-100">
+
+<div class="max-w-3xl mx-auto py-12 px-6">
+
+    <!-- Back Button -->
+    <a th:href="@{/instructor/resources/lesson/{lessonId}(lessonId=${lessonId})}"
+       class="inline-flex items-center gap-2 text-indigo-700 hover:text-indigo-900 font-semibold mb-8 transition">
+
+        <span class="text-2xl">←</span>
+        Back to Resources
+
+    </a>
+
+    <!-- Upload Card -->
+
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+        <!-- Header -->
+
+        <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 px-10 py-10 text-white">
+
+            <div class="flex items-center gap-5">
+
+                <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center text-5xl">
+
+                    📚
+
+                </div>
+
+                <div>
+
+                    <h1 class="text-4xl font-bold">
+                        Upload Lesson Resource
+                    </h1>
+
+                    <p class="text-indigo-100 mt-2 text-lg">
+                        Add PDFs, PPTs, Images, Videos or Documents for your students.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Form -->
+
+        <div class="p-10">
+
+            <form th:action="@{/instructor/resources/upload}" method="post">
+
+                <input type="hidden"
+                       name="lessonId"
+                       th:value="${lessonId}">
+
+                <!-- Upload Section -->
+
+                <div class="border-2 border-dashed border-indigo-300 rounded-2xl p-10 bg-indigo-50 hover:bg-indigo-100 transition">
+
+                    <div class="text-center">
+
+                        <div class="text-6xl mb-4">
+                            ☁️
+                        </div>
+
+                        <h2 class="text-2xl font-bold text-slate-800">
+                            Upload Your Resource
+                        </h2>
+
+                        <p class="text-slate-500 mt-2 mb-8">
+                            Supported files: PDF, DOCX, PPTX, ZIP, Images, Videos
+                        </p>
+
+                        <input
+                                type="hidden"
+                                role="uploadcare-uploader"
+                                name="fileUrl"
+                                data-clearable="true"
+                                data-images-only="false">
+
+                    </div>
+
+                </div>
+
+                <!-- Tips -->
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded-2xl p-5">
+
+                    <h3 class="font-bold text-blue-800 mb-3">
+                        💡 Tips
+                    </h3>
+
+                    <ul class="space-y-2 text-sm text-blue-700">
+
+                        <li>• Upload clear and readable study materials.</li>
+                        <li>• Give students notes before uploading large videos.</li>
+                        <li>• Double-check the uploaded file before saving.</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="flex justify-end gap-4 mt-10">
+
+                    <a th:href="@{/instructor/resources/lesson/{lessonId}(lessonId=${lessonId})}"
+                       class="px-7 py-3 rounded-xl bg-gray-200 hover:bg-gray-300 font-semibold transition">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold shadow-lg transition duration-300">
+
+                        📤 Upload Resource
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+

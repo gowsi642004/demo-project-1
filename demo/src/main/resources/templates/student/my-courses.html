@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Courses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+            <h1 class="text-4xl font-bold text-slate-800">My Courses</h1>
+            <p class="text-slate-500 mt-2"> Continue learning from where you left off.</p>
+        </div>
+
+        <a th:href="@{/student/dashboard}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl">
+            ← Dashboard </a>
+
+    </div>
+
+    <!-- Course Cards -->
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div th:each="course : ${courses}"   class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition overflow-hidden flex flex-col">
+
+            <img th:src="${course.mediaUrl}"  th:alt="${course.courseName}"  class="w-full h-52 object-cover">
+
+            <div class="p-6 flex flex-col flex-grow">
+
+                <h2 class="text-2xl font-bold text-slate-800"  th:text="${course.courseName}"> </h2>
+
+                <p class="text-slate-600 mt-3 line-clamp-3 flex-grow"  th:text="${course.description}">  </p>
+
+                <div class="grid grid-cols-3 gap-3 text-center border-t border-b py-4 my-6">
+
+                    <div>
+                        <p class="text-sm text-gray-500">⏱ Duration</p>
+                        <p class="font-bold text-lg"  th:text="${course.duration}">  </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">💰 Price</p>
+                        <p class="font-bold text-lg text-green-600">  ₹<span th:text="${course.price}"></span> </p>
+                    </div>
+
+                </div>
+
+                <a th:href="@{/student/payment/{id}(id=${course.id})}"   class="block text-center w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold">   Enroll Now </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    
+
+    <!-- //<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"> 
+
+    <div th:each="course : ${courses}" class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-300 border border-slate-200">
+
+        <div class="relative">
+
+            <img th:src="${course.mediaUrl}"  th:alt="${course.courseName}" class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+
+            <div class="absolute top-4 left-4">
+                <span class="bg-green-600 text-white text-xs font-semibold px-4 py-2 rounded-full shadow">
+                   ✓ Enrolled  </span>
+            </div>
+
+        </div>
+
+        <div class="p-6 flex flex-col h-full">
+
+    <h2 class="text-2xl font-bold text-slate-800 min-h-[56px] line-clamp-2" th:text="${course.courseName}"></h2>
+
+<p class="text-slate-500 mt-3 min-h-[72px] leading-relaxed line-clamp-3"  th:text="${course.description}"></p>
+
+    <div class="mt-6 border-t border-b py-5 flex justify-center">
+
+        <div class="text-center">
+            <p class="text-gray-400 text-sm uppercase tracking-wide">   Course Duration  </p>
+            <p class="mt-2 text-lg font-bold text-blue-700"> ⏱️ <span th:text="${course.duration}"></span> </p>
+        </div>
+
+    </div>
+
+    <a th:href="@{/student/course/{id}(id=${course.courseId})}"  class="mt-6 w-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-2xl transition">
+        ▶ Continue Learning  </a>
+
+</div>
+
+    </div>
+
+</div> -->
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Courses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+    <div class="bg-white rounded-3xl shadow-lg overflow-hidden p-[25px]">
+
+        <div class="px-6 py-5 border-b flex items-center">
+              <h2 class="text-xl font-bold text-slate-800"> Submitted Courses</h2>
+              <a th:href="@{/admin/dashboard}" class="ml-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl font-medium shadow-md">
+              🏠 Dashboard </a>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead class="bg-slate-50">
+                <tr>
+                    <th class="px-6 py-4 text-left">Course Name</th>
+                    <th class="px-6 py-4 text-left">Description</th>
+                     <th class="px-6 py-4 text-left">Duration</th>
+                    <th class="px-6 py-4 text-center">Status</th>
+                    <th class="px-6 py-4 text-center">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="course : ${courses}" class="border-b hover:bg-slate-50">
+
+                    <td class="px-6 py-4 font-semibold text-slate-800" th:text="${course.courseName}"> </td>
+                    <td class="px-6 py-4 text-slate-500" th:text="${course.description}"></td>
+                    <td class="px-6 py-4 font-semibold text-slate-800" th:text="${course.duration}"> </td>
+
+                    <td class="px-6 py-4 text-center">
+
+                        <span th:if="${course.approved}" class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                            Approved </span>
+                        <span th:unless="${course.approved}" class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm font-medium">
+                            Pending </span>
+
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        <div class="flex justify-center gap-3">
+
+                            <form th:if="${!course.approved}" th:action="@{/admin/approve/{id}(id=${course.id})}"method="post">
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg"> Approve </button>
+                            </form>
+
+                            <form th:action="@{/admin/delete/{id}(id=${course.id})}" method="post" onsubmit="return confirm('Delete this course?')">
+                                <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"> Delete </button>
+                            </form>
+
+                        </div>
+
+                    </td>    </tr>  </tbody>  </table>
+
+        </div>   </div>
+
+
+</body>
+
+</html>

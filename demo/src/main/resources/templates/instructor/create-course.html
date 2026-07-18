@@ -1,0 +1,166 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Create course</title>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow w-96">
+
+    <h2 class="text-2xl font-bold mb-6 text-center">Create Course</h2>
+
+     <form th:action="@{${action}}" method="post" th:object="${course}">
+
+        <input type="text" th:field="*{courseName}" placeholder="Course Name" class="w-full mb-4 p-3 border rounded-lg"/>
+        <input type="text" th:field="*{duration}" placeholder="Course Duration" class="w-full mb-4 p-3 border rounded-lg"/>
+        <input type="text" th:field="*{mediaUrl}" placeholder="Media URL" class="w-full mb-4 p-3 border rounded-lg"/>
+        <textarea th:field="*{description}" placeholder="Description" class="w-full mb-4 p-3 border rounded-lg"></textarea>
+
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+            Save </button>
+
+    </form>
+
+</div>
+
+<div id="toast" class="hidden fixed top-5 right-5 bg-green-500 text-white px-4 py-2 rounded shadow">
+    Action successful! </div>
+
+<script>
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.classList.remove("hidden");
+
+    setTimeout(() => {
+        toast.classList.add("hidden");
+    }, 3000);
+}
+</script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-white to-blue-100 min-h-screen py-10"></body>
+
+<div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl p-10">
+
+    <div class="mb-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-800" th:text="${pageTitle}"> Create Course</h1>
+        <p class="text-gray-500 mt-2"> Fill in the course details below.</p>
+    </div>
+
+    <form th:action="@{${action}}" th:object="${course}" method="post" class="space-y-6">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <div>
+
+            <label class="block mb-2 font-semibold text-gray-700">
+                Course Name
+            </label>
+
+            <input
+                    type="text"
+                    th:field="*{courseName}"
+                    placeholder="Java Programming"
+                    class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none"/>
+
+        </div>
+
+        <div>
+
+            <label class="block mb-2 font-semibold text-gray-700">
+                Duration
+            </label>
+
+            <input
+                    type="text"
+                    th:field="*{duration}"
+                    placeholder="12 Weeks"
+                    class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none"/>
+
+        </div>
+
+        <!-- <div>
+    <label class="block font-semibold mb-2">  Course Price (₹)</label>
+    <input type="number"  step="0.01"  name="price"  th:field="*{price}"  class="w-full border rounded-lg px-4 py-3">
+</div> -->
+
+<div>
+
+    <label class="block mb-2 font-semibold text-gray-700">
+        Course Price (₹)
+    </label>
+
+    <input
+        type="number"
+        step="0.01"
+        th:field="*{price}"
+        placeholder="999"
+        class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none"/>
+
+</div>
+
+        <div>
+
+            <label class="block mb-2 font-semibold text-gray-700">
+                Course Image / Video URL
+            </label>
+
+            <input
+                    type="text"
+                    th:field="*{mediaUrl}"
+                    placeholder="https://..."
+                    class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none"/>
+
+        </div>
+
+        <div>
+
+            <label class="block mb-2 font-semibold text-gray-700">
+                Description
+            </label>
+
+            <textarea
+                    rows="5"
+                    th:field="*{description}"
+                    class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none"
+                    placeholder="Course description..."></textarea>
+
+        </div>
+
+        <div class="flex gap-4">
+
+            <button
+                    type="submit"
+                    class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition"
+                    th:text="${buttonText}">
+                Save
+            </button>
+
+            <a th:href="@{/instructor/course}"
+               class="flex-1 text-center bg-gray-200 hover:bg-gray-300 py-3 rounded-xl font-semibold transition">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

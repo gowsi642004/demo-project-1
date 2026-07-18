@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Lessons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+            <h1 class="text-4xl font-bold text-slate-800"> Manage Lessons </h1>
+            <p class="text-slate-500 mt-2"> Select a course to manage its lessons. </p>
+        </div>
+
+        <a th:href="@{/instructor/dashboard}"class="bg-gray-800 text-white px-5 py-3 rounded-lg hover:bg-gray-900">
+          ← Dashboard </a>
+
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div th:each="course : ${courses}" class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300">
+
+            <img th:src="${course.mediaUrl}" th:alt="${course.courseName}" class="w-full h-52 object-cover">
+
+            <div class="p-6">
+
+                <h2 class="text-2xl font-bold text-slate-800" th:text="${course.courseName}"> </h2>
+                <p class="text-slate-600 mt-3 h-16 overflow-hidden" th:text="${course.description}"> </p>
+
+                <div class="mt-4 flex justify-between">
+
+                    <span class="font-semibold text-indigo-600">⏱️ <span th:text="${course.duration}"></span></span>
+                    <span class="text-green-600 font-semibold"  th:if="${course.approved}">✔ Approved</span>
+                    <span class="text-yellow-600 font-semibold" th:unless="${course.approved}">  Pending </span>
+
+                </div>
+                
+                    <a th:href="@{/instructor/lessons/course/{id}(id=${course.id})}"  class="block mt-6 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold">
+                         📚 Manage Lessons </a>
+
+            </div>
+
+        </div> </div> </div>
+
+</body>
+</html>

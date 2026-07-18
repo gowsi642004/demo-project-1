@@ -1,0 +1,160 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Courses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+ <div class="bg-slate-200 rounded-2xl shadow p-6 mb-8">
+
+    <form th:action="@{/student/courses/search}" method="get" class="flex gap-3">
+
+        <input type="text" name="courseName" placeholder="Search courses..." class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-xl font-semibold">
+            🔍 Search </button>
+
+    </form>
+
+</div>
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+            <h1 class="text-4xl font-bold text-slate-800">Browse Courses</h1>
+            <p class="text-slate-500 mt-2"> Explore all available courses. </p>
+        </div>
+
+        <a th:href="@{/student/dashboard}" class="bg-gray-800 text-white px-5 py-3 rounded-lg hover:bg-gray-900">
+            ← Dashboard </a>
+
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div th:each="course : ${courses}" class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300">
+
+            <img th:src="${course.mediaUrl}" th:alt="${course.courseName}" class="w-full h-52 object-cover">
+
+            <div class="p-6">
+
+                <h2 class="text-2xl font-bold text-slate-800"  th:text="${course.courseName}"></h2>
+                <p class="text-slate-600 mt-3 h-16 overflow-hidden" th:text="${course.description}"> </p>
+
+                <div class="mt-4">
+                    <span class="font-semibold text-indigo-600"> ⏱️ <span th:text="${course.duration}"></span> </span>
+    
+
+        <a th:href="@{/student/payment/{id}(id=${course.id})}"
+   class=" w-full mt-6 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg">
+    Enroll Now
+</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Courses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <!-- Search -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-10">
+
+        <form th:action="@{/student/courses/search}" method="get" class="flex gap-3">
+
+            <input type="text"
+                   name="courseName"
+                   placeholder="Search courses..."
+                   class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+            <button type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-xl font-semibold">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Header -->
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+            <h1 class="text-4xl font-bold text-slate-800">
+                Browse Courses
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+                Explore all available courses.
+            </p>
+        </div>
+
+        <a th:href="@{/student/dashboard}"
+           class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-3 rounded-xl">
+            ← Dashboard
+        </a>
+
+    </div>
+
+    <!-- Course Cards -->
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div th:each="course : ${courses}"   class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition overflow-hidden flex flex-col">
+
+            <img th:src="${course.mediaUrl}"  th:alt="${course.courseName}"  class="w-full h-52 object-cover">
+
+            <div class="p-6 flex flex-col flex-grow">
+
+                <h2 class="text-2xl font-bold text-slate-800"  th:text="${course.courseName}"> </h2>
+
+                <p class="text-slate-600 mt-3 line-clamp-3 flex-grow"  th:text="${course.description}">  </p>
+
+                <div class="grid grid-cols-3 gap-3 text-center border-t border-b py-4 my-6">
+
+                    <div>
+                        <p class="text-sm text-gray-500">⏱ Duration</p>
+                        <p class="font-bold text-lg"  th:text="${course.duration}">  </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">💰 Price</p>
+                        <p class="font-bold text-lg text-green-600">  ₹<span th:text="${course.price}"></span> </p>
+                    </div>
+
+                </div>
+
+                <a th:href="@{/student/payment/{id}(id=${course.id})}"   class="block text-center w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold">   Enroll Now </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

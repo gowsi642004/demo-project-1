@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="flex h-screen">
+
+    <aside class="w-72 bg-blue-600 text-white flex flex-col">
+
+        <div class="p-6 border-b border-blue-800">
+             <h1 class="text-3xl font-bold">LMS</h1>
+             <p class="text-blue-200 text-sm mt-1">Student Panel</p>
+        </div>
+
+    <nav class="flex-1 px-5 py-6 space-y-3">
+
+        <a th:href="@{/student/dashboard}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-800 mb-2">
+             <span>🏠</span> Dashboard </a>
+
+        <a th:href="@{/student/courses}"class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-800 transition mb-2">
+        <span>📚</span> Browse Courses </a>
+
+        <a th:href="@{/student/my-courses}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-800 transition mb-2">
+        <span>🎓</span> My Courses </a>
+
+        <a th:href="@{/profile}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-800 transition mb-2">
+        <span>👤</span> Profile </a>
+
+    </nav>
+    
+            <div class="p-5 border-t border-blue-500/30">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-14 h-14 rounded-full bg-white text-blue-700 flex items-center justify-center font-bold text-xl"> I</div>
+                <div>
+                    <h3 class="font-semibold">Student</h3>
+                    <p class="text-sm text-blue-200">Student Profile</p>
+                </div>
+            </div>
+
+         <form th:action="@{/logout}" method="post">
+            <button type="submit" class=" w-full bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg">  Logout  </button>
+        </form>
+
+        </div>
+
+    </aside>
+    <main class="flex-1 overflow-auto">
+
+        <header class="bg-white shadow px-8 py-5 flex justify-between items-center">
+
+            <div>
+                <h2 class="text-3xl font-bold text-slate-800">  Student Dashboard</h2>
+                <p class="text-slate-500"> Welcome back! Continue learning.</p>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <div class="text-right">
+                     <p class="font-semibold">  Student</p>
+                    <p class="text-sm text-gray-500">Learning Portal</p>
+                </div>
+
+                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl font-bold">
+                    S</div>
+
+            </div>
+
+        </header>
+
+    <section class="p-8">
+
+    <div class="grid md:grid-cols-4 gap-6">
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-500">
+                📚 Enrolled Courses
+            </h3>
+
+            <p class="text-5xl font-bold mt-4 text-indigo-600"
+               th:text="${enrolledCourses}">
+                0
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-500">
+                ✅ Completed Lessons
+            </h3>
+
+            <p class="text-5xl font-bold mt-4 text-green-600"
+               th:text="${completedLessons}">
+                0
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-500">
+                ⏳ Remaining Lessons
+            </h3>
+
+            <p class="text-5xl font-bold mt-4 text-orange-500"
+               th:text="${remainingLessons}">
+                0
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-500">
+                🏆 Overall Progress
+            </h3>
+
+            <p class="text-5xl font-bold mt-4 text-purple-600">
+                <span th:text="${overallProgress}"></span>%
+            </p>
+        </div>
+
+    </div>
+
+    <div class="mt-10">
+
+    <h2 class="text-2xl font-bold text-slate-800 mb-6">
+
+        📈 My Learning Progress
+
+    </h2>
+
+    <div th:if="${#lists.isEmpty(progressList)}"
+         class="bg-white rounded-2xl shadow-lg p-10 text-center text-gray-500">
+
+        You haven't enrolled in any courses yet.
+
+    </div>
+
+    <div th:each="progress : ${progressList}"
+         class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+
+        <div class="flex justify-between items-center">
+
+            <div>
+
+                <h3 class="text-xl font-bold"
+                    th:text="${progress.courseName}">
+                    Java Spring Boot
+                </h3>
+
+                <p class="text-gray-500 mt-1">
+
+                    <span th:text="${progress.completedLessons}"></span>
+
+                    /
+
+                    <span th:text="${progress.totalLessons}"></span>
+
+                    Lessons Completed
+
+                </p>
+
+            </div>
+
+            <span class="font-bold text-blue-600 text-xl"
+                  th:text="${progress.progressPercentage + '%'}">
+
+                80%
+
+            </span>
+
+        </div>
+
+        <div class="w-full bg-gray-200 rounded-full h-4 mt-5">
+
+            <div class="bg-green-600 h-4 rounded-full"
+
+                 th:style="'width:' + ${progress.progressPercentage} + '%'">
+
+            </div>
+
+        </div>
+
+        <div class="mt-5">
+
+            <a th:href="@{/student/course/{id}(id=${progress.courseId})}"
+
+               class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
+
+                Continue Learning →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+    </main>
+
+    
+
+</div>
+
+</body>
+</html>

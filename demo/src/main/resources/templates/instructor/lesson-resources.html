@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lesson Resources</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="max-w-6xl mx-auto mt-10">
+
+    <div class="flex justify-between items-center mb-8">
+
+        <a th:href="@{/instructor/lessons/course/{courseId}(courseId=${courseId})}" class="flex items-center gap-2 bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg">
+           ← Back </a>
+        <h1 class="text-3xl font-bold"> Lesson Resources </h1>
+        <a th:href="@{/instructor/resources/new/{lessonId}(lessonId=${lessonId})}"class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg">
+            + Upload Resource </a>
+            
+    </div>
+
+    <table class="w-full bg-white rounded-xl shadow">
+
+        <thead class="bg-gray-800 text-white">
+
+        <tr>
+            <th class="p-4">No</th>
+            <th class="p-4">File Name</th>
+            <th class="p-4">Type</th>
+            <th class="p-4">Actions</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="resource, stat : ${resources}" class="border-t text-center">
+
+            <td class="p-4" th:text="${stat.count}"></td>
+            <td class="p-4" th:text="${resource.fileName}"></td>
+            <td class="p-4" th:text="${resource.fileType}"></td>
+
+            <td class="p-4 space-x-2">
+
+                <a th:href="${resource.filePath}" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                        View</a>
+
+             <a th:href="@{/instructor/resources/delete/{id}(id=${resource.id},lessonId=${lessonId})}" onclick="return confirm('Delete this resource?')" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                     Delete </a>
+
+             </td>
+
+        </tr>
+
+        </tbody> </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            font-family: 'Poppins', sans-serif;
+        }
+        html{
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<section class="pt-32 pb-20 bg-gradient-to-r from-indigo-600 to-blue-500 text-white">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+       <div>
+
+            <h1 class="text-5xl font-bold leading-tight mb-6"> Learn Without Limits 🚀</h1>
+
+            <p class="text-lg text-indigo-100 mb-8 leading-relaxed"> Upgrade your skills with expert-led online courses.
+                Learn anytime, anywhere and build your future with our LMS platform.</p>
+
+            <div class="flex gap-4">
+                <a th:href="@{/courses3}" class="bg-white text-indigo-600 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition">
+                    Explore Courses</a>
+                <a th:href="@{/register}"class="border border-white px-6 py-3 rounded-xl hover:bg-white hover:text-indigo-600 transition">
+                    Become Instructor</a>
+            </div>
+
+        </div>
+
+       <div class="flex justify-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"class="w-[400px] drop-shadow-2xl"alt="Learning">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="py-16 bg-white">
+
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-6 text-center">
+
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-4xl font-bold text-indigo-600">500+</h2>
+            <p class="text-gray-600 mt-2">Courses</p>
+        </div>
+
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-4xl font-bold text-indigo-600">100+</h2>
+            <p class="text-gray-600 mt-2">Instructors</p>
+        </div>
+
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-4xl font-bold text-indigo-600">10K+</h2>
+            <p class="text-gray-600 mt-2">Students</p>
+        </div>
+
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-4xl font-bold text-indigo-600">95%</h2>
+            <p class="text-gray-600 mt-2">Success Rate</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="py-20">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+            <h2 class="text-4xl font-bold mb-4">Why Choose Us?</h2>
+            <p class="text-gray-500"> We provide quality education for everyone.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="bg-white p-8 rounded-2xl shadow text-center">
+                <h3 class="text-2xl font-semibold mb-3">Expert Instructors</h3>
+                <p class="text-gray-500"> Learn from experienced professionals and industry experts.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow text-center">
+                <h3 class="text-2xl font-semibold mb-3"> Lifetime Access</h3>
+                <p class="text-gray-500">Access your courses anytime and continue learning forever.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow text-center">
+                <h3 class="text-2xl font-semibold mb-3"> Certification</h3>
+                <p class="text-gray-500">Earn certificates after completing your courses.</p>
+            </div>
+
+        </div> </div>
+
+</section>
+
+<!-- ================= INSTRUCTOR CTA ================= -->
+
+<section class="py-20 bg-indigo-600 text-white">
+
+    <div class="max-w-5xl mx-auto text-center px-6">
+        <h2 class="text-4xl font-bold mb-6"> Become an Instructor Today</h2>
+        <p class="text-lg text-indigo-100 mb-8">Share your knowledge with thousands of students around the world.</p>
+        <a th:href="@{/register}" class="bg-white text-indigo-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition">
+            Start Teaching </a>
+
+    </div>
+
+</section>
+
+<!-- ================= REVIEWS ================= -->
+
+<section id="reviews" class="py-20">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+            <h2 class="text-4xl font-bold mb-4"> Student Reviews</h2>
+            <p class="text-gray-500">What our students say about us.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="bg-white p-8 rounded-2xl shadow">
+                <p class="text-gray-500 mb-6">“Amazing platform! The courses are very easy to understand.”</p>
+                <h3 class="font-semibold text-lg">Priya</h3>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow">
+                <p class="text-gray-500 mb-6">“I improved my programming skills and got confidence.”</p>
+                <h3 class="font-semibold text-lg"> Arun</h3>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow">
+                <p class="text-gray-500 mb-6">“The instructors and content quality are excellent.”</p>
+                <h3 class="font-semibold text-lg">Keerthi</h3>
+            </div>
+
+        </div> </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-gray-900 text-gray-300 py-12">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+
+        <div>  <h2 class="text-2xl font-bold text-white mb-4"> LearnHub</h2>
+            <p> Modern LMS platform for learning and teaching online.</p> </div>
+
+        <div>   <h3 class="text-white font-semibold mb-4"> Quick Links</h3>
+            <ul class="space-y-2">
+                <li><a th:href="@{/}" class="hover:text-white">Home</a></li>
+                <li><a th:href="@{/courses2}" class="hover:text-white">Courses</a></li>
+                <li><a th:href="@{/login}" class="hover:text-white">Join Us</a></li>
+            </ul>
+        </div>
+
+        <div> <h3 class="text-white font-semibold mb-4">Categories </h3>
+            <ul class="space-y-2">
+                <li>Programming</li>
+                <li>Design</li>
+                <li>Marketing</li>
+            </ul>
+      </div>
+
+        <div> <h3 class="text-white font-semibold mb-4">  Contact</h3>
+            <p>Email: support@learnhub.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+
+    </div>
+
+    <div class="text-center text-gray-500 mt-10 border-t border-gray-700 pt-6">
+        © 2026 LearnHub. All rights reserved.</div>
+
+</footer>
+
+</body>
+</html>
+
+<!-- ================= CATEGORIES ================= 
+
+<section id="categories" class="py-20 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+            <h2 class="text-4xl font-bold mb-4"> Categories</h2>
+            <p class="text-gray-500">Choose your favorite learning category.</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-6">
+
+            <div class="bg-indigo-50 p-8 rounded-2xl text-center hover:scale-105 transition">
+                <h3 class="text-xl font-semibold text-indigo-600">Programming</h3>
+            </div>
+
+            <div class="bg-pink-50 p-8 rounded-2xl text-center hover:scale-105 transition">
+                <h3 class="text-xl font-semibold text-pink-600">Design</h3>
+            </div>
+
+            <div class="bg-green-50 p-8 rounded-2xl text-center hover:scale-105 transition">
+                <h3 class="text-xl font-semibold text-green-600">Marketing</h3>
+            </div>
+
+            <div class="bg-yellow-50 p-8 rounded-2xl text-center hover:scale-105 transition">
+                <h3 class="text-xl font-semibold text-yellow-600">Business</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+ </section>  -->

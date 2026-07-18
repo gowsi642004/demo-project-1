@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lessons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="max-w-6xl mx-auto p-8">
+
+<div class="flex justify-between items-center mb-6">
+
+    <a th:href="@{/instructor/lessons}"class="flex items-center gap-2 bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg">
+        ← Back</a>
+    <h1 class="text-3xl font-bold"> Course Lessons</h1>
+    <a th:href="@{/instructor/lessons/add/{courseId}(courseId=${courseId})}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg">
+        + Add Lesson </a>
+
+</div>
+
+    <table class="w-full bg-white rounded-xl shadow overflow-hidden">
+
+        <thead class="bg-gray-800 text-white">
+
+        <tr>
+            <th class="p-4">   No </th>
+            <th class="p-4"> Title </th>
+            <th class="p-4">  Content </th>
+            <th class="p-4"> Actions </th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+            
+        <tr th:each="lesson,stat : ${lessons}"class="border-b">
+
+            <td class="p-4" th:text="${stat.count}"> 1 </td>
+            <td class="p-4 font-semibold" th:text="${lesson.title}"> Lesson title </td>
+            <td class="p-4" th:text="${lesson.content}"> Description </td>
+           <td class="p-4 flex gap-2"> <a th:href="@{/instructor/lessons/edit/{id}(id=${lesson.id})}"   class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg">
+                  Update </a>
+
+    <form th:action="@{/instructor/lessons/delete/{id}(id=${lesson.id})}" method="post">
+
+        <input type="hidden" name="courseId" th:value="${courseId}">
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg" onclick="return confirm('Delete this lesson?')">
+            Delete </button>
+
+    </form>
+
+        <a th:href="@{/instructor/resources/lesson/{lessonId}(lessonId=${lesson.id})}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg">
+             Resources</a>
+
+</td> </tr></tbody>  
+
+</table>
+
+</div>
+
+</body>
+
+</html>
