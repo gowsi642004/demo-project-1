@@ -4,11 +4,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.validation.BindingResult;
 import com.example.demo.Dto.Userdto;
 import com.example.demo.Service.CourseService;
 import com.example.demo.Service.UserService;
-
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @Controller
@@ -45,11 +45,14 @@ public class HomeController {
     }
 
     @PostMapping("/register")
-public String register(@ModelAttribute("user") Userdto userdto) {
+    public String register(@Valid @ModelAttribute("user") Userdto userdto, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "register";
+        }
 
-    userService.createUser(userdto);
-    return "redirect:/login";
-}
+        userService.createUser(userdto);
+        return "redirect:/login";
+    }
 
   
 }
